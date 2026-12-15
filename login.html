@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Careconnext Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+body.cc-login-page{margin:0;background:#f3f6f8;color:#123653;font-family:Inter,system-ui,sans-serif;min-height:100vh}.cc-login-wrap{max-width:460px;margin:auto;padding:32px 20px 48px;box-sizing:border-box}.cc-login-info{text-align:center;margin-bottom:22px}.cc-logo-row{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#123653;font-size:24px;font-weight:800}.cc-logo-mark{color:#185b96;font-size:32px}.cc-logo-sub{display:block;font-size:13px;font-weight:500;margin-top:5px}.cc-login-info h1{font-size:20px;margin:16px 0 4px}.cc-login-info p,.cc-preview-grid{display:none}.cc-auth-card{background:white;border:1px solid #dce5e9;border-radius:20px;padding:26px;box-shadow:0 8px 30px #20364a0c}.cc-tabs{display:flex;gap:8px;margin-bottom:20px}.cc-tabs button{flex:1;padding:10px;border:1px solid #dce5e9;background:white;color:#123653;border-radius:9px;font:inherit;cursor:pointer}.cc-tabs button.active{background:#e8f2fa;border-color:#185b96;font-weight:700}.cc-auth-form{display:grid;gap:10px}.cc-auth-form h2{font-size:23px;margin:0 0 8px}.cc-auth-form label{display:block;font-size:14px;font-weight:600;margin-top:4px}.cc-auth-form input,.cc-role{box-sizing:border-box;width:100%;padding:12px;border:1px solid #b8c8d1;border-radius:9px;background:white;color:#123653;font:inherit}.cc-auth-form input:focus,.cc-role:focus{outline:2px solid #185b96;outline-offset:2px}.cc-submit{background:#185b96;color:white;border:0;border-radius:9px;padding:13px;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}.cc-error{color:#a32336;font-size:14px;margin:0}.cc-error:empty{display:none}.cc-demo{font-size:13px;color:#526577;margin:0}.cc-switch{display:none}.hidden{display:none!important}.cc-footer{text-align:center;font-size:14px;display:grid;gap:12px;margin-top:20px}.cc-footer a,.cc-auth-card a,.cc-login-info a{color:#185b96}.cc-password{display:flex;gap:6px;align-items:center}.cc-password button{background:white;border:1px solid #b8c8d1;border-radius:9px;padding:12px;color:#123653;cursor:pointer}.cc-role-label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}.cc-role-wrap{margin-bottom:18px}.cc-auth-form details{font-size:13px;color:#526577}.cc-auth-form details summary{cursor:pointer}.cc-auth-form [id$=SignupFields] input{margin-bottom:8px}
+</style>
+<link rel="stylesheet" href="css/brand.css"><link rel="icon" href="assets/careconnext-logo.png" type="image/png"><link rel="stylesheet" href="css/polish.css"></head>
+<body class="cc-login-page">
+  <main class="cc-login-wrap">
+    <section class="cc-login-info">
+      <a class="cc-logo-row" href="index.html" aria-label="Careconnext home">
+        <span class="cc-logo-mark"><img src="assets/careconnext-logo.png" alt="Careconnext logo"></span>
+        <span>
+          <span class="cc-logo-name">Careconnext</span>
+          <span class="cc-logo-sub" id="portalLabel">Organization Hub</span>
+        </span>
+      </a>
+      <h1 id="loginHeadline">Where help meets heart — together.</h1>
+      <p id="loginIntro">Sign in to manage shared resources, requested resources, utilized resources, community needs, volunteers, messages, and organization dashboard activity.</p>
+      <div class="cc-preview-grid" id="loginPreview">
+        <div class="cc-preview-tile"><b>Live Needs</b><span>Track open requests</span></div>
+        <div class="cc-preview-tile"><b>Resources</b><span>Share, request, and log YTD counts</span></div>
+        <div class="cc-preview-tile"><b>Organization Dashboard</b><span>Manage your team’s work</span></div>
+      </div>
+    </section>
+
+    <section class="cc-auth-card"><div class="cc-role-wrap" id="roleWrap"><label class="cc-role-label" for="roleSelect">I am signing in as</label><select class="cc-role" id="roleSelect"><option value="organization">Organization staff</option><option value="volunteer">Volunteer</option><option value="client">Guest</option><option value="admin">Administrator</option></select></div>
+      <div class="cc-tabs" id="orgTabs">
+        <button class="active" type="button" data-tab="login">Log In</button>
+        <button type="button" data-tab="signup">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="cc-auth-form">
+        <h2 id="formTitle">Organization Login</h2>
+        <p id="publicDirectoryLink" hidden><a href="organization-landing.html" style="color:#176565;text-decoration:underline;font-weight:700">Find your organization / public portal</a></p>
+        <details><summary>Demo account details</summary><p class="cc-demo" id="demoText">Demo login: test / test<br>Quick demo: org / org</p></details>
+        <label for="loginEmail">Email or Username</label>
+        <input name="email" id="loginEmail" required placeholder="Email or username" autocomplete="username">
+        <label for="loginPassword">Password</label>
+        <input name="password" id="loginPassword" type="password" required placeholder="Password" autocomplete="current-password">
+        <button class="cc-submit" type="submit" id="loginButton">Log In to Dashboard</button>
+        <p id="loginError" class="cc-error"></p>
+        <div class="cc-switch"><a href="login.html?type=organization">Organization</a><a href="login.html?type=client">Guest</a><a href="login.html?type=volunteer">Volunteer</a><a href="login.html?type=admin">Admin</a></div>
+      </form>
+
+      <form id="signupForm" class="cc-auth-form hidden">
+        <h2 id="signupTitle">Create Organization Account</h2>
+        <p class="cc-demo" id="signupIntro">Create a new organization dashboard login.</p>
+        <div id="orgSignupFields">
+          <label>Organization Name</label>
+          <input name="orgName" placeholder="Organization name">
+        </div>
+        <div id="clientSignupFields" class="hidden">
+          <label>First Name</label>
+          <input name="clientFirstName" placeholder="First name">
+          <label>Last Name</label>
+          <input name="clientLastName" placeholder="Last name">
+          <label>Phone</label>
+          <input name="clientPhone" placeholder="Phone number">
+        </div>
+        <div id="volSignupFields" class="hidden">
+          <label>Full Name</label>
+          <input name="name" placeholder="Volunteer name">
+          <label>Phone</label>
+          <input name="phone" placeholder="Phone number">
+          <label>Availability</label>
+          <input name="availability" placeholder="Example: Saturdays, evenings, twice a month">
+          <label>Skills / Interests</label>
+          <input name="skills" placeholder="Example: check-in, sorting, delivery, events">
+        </div>
+        <label>Email / Username</label>
+        <input name="email" required placeholder="email@example.org">
+        <label>Password</label>
+        <input name="password" type="password" required minlength="6" placeholder="Create a password">
+        <button class="cc-submit" type="submit">Create Account</button>
+        <p id="signupError" class="cc-error"></p>
+      </form>
+    </section>
+    <footer class="cc-footer"><a href="index.html">Back to Careconnext</a><a href="organization-landing.html">Find your organization</a><a href="client-intake.html">Need assistance? No account required</a></footer>
+  </main>
+<script src="js/portal-registry.js"></script><script src="js/auth.js"></script>
+<script src="js/client-auth.js"></script>
+<script>
+  function safeGuestReturn(){const target=new URLSearchParams(location.search).get('return');return target&&/^client-[a-z-]+\.html(?:[?#].*)?$/.test(target)?target:'client-dashboard.html';}
+  const params = new URLSearchParams(window.location.search);
+  const orgId=params.get('org'); const requestedRole=params.get('role');
+  const type = orgId ? (requestedRole==='volunteer'?'volunteer':'organization') : (params.get('type') || 'organization');
+  const portal = document.getElementById('portalLabel');
+  const headline = document.getElementById('loginHeadline');
+  const intro = document.getElementById('loginIntro');
+  const formTitle = document.getElementById('formTitle');
+  const demoText = document.getElementById('demoText');
+  const btn = document.getElementById('loginButton');
+  const tabs = document.getElementById('orgTabs');
+  const signup = document.getElementById('signupForm');
+
+
+  if(type === 'client'){
+    portal.textContent = 'Client Portal';
+    headline.textContent = 'Track your assistance in one secure place.';
+    intro.textContent = 'Sign in to view assistance requests, follow-up, messages, documents, resources, and your client profile.';
+    formTitle.textContent = 'Client Login';
+    demoText.innerHTML = '<b>Demo login:</b> client / client';
+    btn.textContent = 'Log In to Client Portal';
+    document.getElementById('signupTitle').textContent = 'Create Client Account';
+    document.getElementById('signupIntro').textContent = 'Create an optional client account to track requests, messages, documents, and follow-up.';
+    document.getElementById('orgSignupFields').classList.add('hidden');
+    document.getElementById('clientSignupFields').classList.remove('hidden');
+  }
+
+  if(type === 'volunteer'){
+    portal.textContent = 'Volunteer Portal';
+    headline.textContent = 'Stay connected to where you are needed most.';
+    intro.textContent = 'Sign in to view your volunteer schedule, messages, assignments, available opportunities, and organization messages.';
+    formTitle.textContent = 'Volunteer Login';
+    demoText.textContent = 'Demo login: volunteer / volunteer';
+    btn.textContent = 'Log In to Volunteer Portal';
+    document.getElementById('signupTitle').textContent = 'Create Volunteer Account';
+    document.getElementById('signupIntro').textContent = 'Create a volunteer account, add your availability, and begin signing up for opportunities.';
+    document.getElementById('orgSignupFields').classList.add('hidden');
+    document.getElementById('volSignupFields').classList.remove('hidden');
+  }
+  if(type === 'admin'){
+    portal.textContent = 'Admin Portal';
+    headline.textContent = 'Manage the full Careconnext network.';
+    intro.textContent = 'Sign in to oversee organizations, volunteers, resource activity, approvals, and reports.';
+    formTitle.textContent = 'Admin Login';
+    demoText.textContent = 'Demo login: admin / admin';
+    btn.textContent = 'Log In to Admin Dashboard';
+    tabs.style.display = 'none';
+    signup.classList.add('hidden');
+  }
+
+  if(orgId){const back=document.createElement('a');back.textContent='Back to organization landing page';back.href='organization-landing.html?'+new URLSearchParams({org:orgId});document.getElementById('loginIntro').after(back);const org=Portal.find(orgId); portal.textContent=org?org.name+' Portal':'Unknown organization'; headline.textContent=org?org.name:'Organization unavailable'; tabs.style.display='none'; demoText.textContent='Use your assigned account.'; document.querySelector('.cc-switch').style.display='none'; if(!org||!['worker','volunteer','guest'].includes(requestedRole)){btn.disabled=true;demoText.textContent='Invalid portal link.';}else if(requestedRole==='guest'){Portal.enter({},'guest',orgId);location.replace('organization.html');}}
+  const roleSelect=document.getElementById('roleSelect'); roleSelect.value=type;
+  roleSelect.onchange=()=>location.href='login.html?'+new URLSearchParams({type:roleSelect.value});
+  if(orgId){document.getElementById('roleWrap').hidden=true;document.querySelector('.cc-auth-form details').open=true;}
+  else {headline.textContent='Welcome to Careconnext';}
+  if(type==='client'){portal.textContent='Guest Portal';formTitle.textContent='Guest sign in';document.getElementById('signupTitle').textContent='Create guest account';document.getElementById('signupIntro').textContent='Create an optional account to track your assistance.';}
+  else formTitle.textContent='Sign in';
+  btn.textContent='Sign in';
+  document.querySelectorAll('input[type=password]').forEach(input=>{const wrap=document.createElement('div');wrap.className='cc-password';input.before(wrap);wrap.append(input);const toggle=document.createElement('button');toggle.type='button';toggle.textContent='Show';toggle.setAttribute('aria-label','Show password');toggle.onclick=()=>{const show=input.type==='password';input.type=show?'text':'password';toggle.textContent=show?'Hide':'Show';toggle.setAttribute('aria-label',show?'Hide password':'Show password');};wrap.append(toggle);});
+  document.querySelectorAll('.cc-error').forEach(el=>el.setAttribute('role','alert'));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('loginForm').classList.toggle('hidden', b.dataset.tab !== 'login');
+    document.getElementById('signupForm').classList.toggle('hidden', b.dataset.tab !== 'signup');
+  });
+
+  if(params.get('mode')==='signup'&&!orgId&&type!=='admin')document.querySelector('[data-tab=signup]').click();
+  document.getElementById('loginForm').onsubmit = e => {
+    e.preventDefault();
+    try {
+      const email = e.target.email.value;
+      const password = e.target.password.value;
+      if(type === 'organization') {
+        loginOrganization(email, password);
+        location.href = new URLSearchParams(location.search).get('return')==='shifts' ? 'community-volunteers.html?view=manage' : 'organization.html';
+      } else if(type === 'client') {
+        loginClientAccount(email, password);
+        location.href = safeGuestReturn();
+      } else {
+        loginUser(type, email, password);
+      }
+    } catch(err) { document.getElementById('loginError').textContent = err.message; }
+  };
+  document.getElementById('signupForm').onsubmit = e => {
+    e.preventDefault();
+    try {
+      if(type === 'volunteer'){
+        registerVolunteer({name:e.target.name.value,email:e.target.email.value,password:e.target.password.value,phone:e.target.phone.value,availability:e.target.availability.value,skills:e.target.skills.value});
+        location.href = 'volunteer-dashboard.html';
+      } else if(type === 'client'){
+        registerClientAccount({firstName:e.target.clientFirstName.value,lastName:e.target.clientLastName.value,phone:e.target.clientPhone.value,email:e.target.email.value,password:e.target.password.value});
+        location.href = 'client-dashboard.html';
+      } else {
+        registerOrganization({orgName:e.target.orgName.value,email:e.target.email.value,password:e.target.password.value});
+        location.href = new URLSearchParams(location.search).get('return')==='shifts' ? 'community-volunteers.html?view=manage' : 'organization.html';
+      }
+    } catch(err) { document.getElementById('signupError').textContent = err.message; }
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/workspace-upgrade.css"><link rel="stylesheet" href="css/brand.css"><link rel="icon" href="assets/careconnext-logo.png" type="image/png"><link rel="stylesheet" href="css/polish.css"></head>
+<body onload="requireAny(['organization','admin']);loadVolunteers()">
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo"><img src="assets/careconnext-logo.png" alt="Careconnext logo"></div><div><h1>CareConnect</h1><p>Connect. Collaborate. Change Lives.</p></div></div>
+    <nav class="nav"><a href="dashboard.html">⌂ Dashboard</a><a href="needs.html">⇄ Exchange Feed</a><a class="active" href="volunteers.html">👥 Volunteers</a><a href="clients.html">🧑‍🤝‍🧑 Guests</a><a href="intake.html">📝 Intake</a><a href="case-management.html">📋 Case Management</a><a href="messages.html">✉ Messages <small>5</small></a><a href="calendar.html">▦ Calendar</a><a href="organization.html">🏛 Organization Home</a><a href="tasks.html">☑ Tasks</a><a href="documents.html">▣ Documents</a><a href="inventory.html">📦 Donations & Inventory</a><a href="reports.html">▥ Analytics</a><a href="settings.html">⚙ Settings</a></nav>
+    <div class="quote">“Alone we can do so little; together we can do so much.”<br><small>– Helen Keller</small></div>
+    <div class="support"><b>🎧 Need Help?</b><p>Contact Support<br>support@careconnect.org<br>(555) 123-4567</p></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="org-select">🏢 test ˅</div><div class="search">⌕ <input placeholder="Search anything..."><span>⌘K</span></div><button class="iconbtn" aria-label="Notifications">🔔<span class="badge">5</span></button><button class="iconbtn" aria-label="Messages">💬</button><div class="user"><div class="avatar">t</div><div><b>test</b><br><span class="meta">Organization Admin</span></div></div></header>
+    <section class="content">
+      <div class="page-head"><div><p class="eyebrow">Volunteer Management</p><h2>Volunteer Hub</h2><p class="muted">Each organization can decide what information it wants to collect, track, and use.</p></div><a class="btn primary" href="community-volunteers.html?view=manage">+ Post Volunteer Shift</a><a class="btn ghost" href="community-volunteers.html?view=review">Applications &amp; Hours</a><a class="btn ghost" href="community-volunteers.html">View Serve Shelby</a><a class="btn ghost" href="volunteer-intake.html">Open Intake Form</a></div>
+
+      <section class="volunteer-summary-grid">
+        <div class="vol-summary-card"><span>Total Volunteers</span><strong id="volTotal">0</strong><small>All saved records</small></div>
+        <div class="vol-summary-card"><span>Active</span><strong id="volActive">0</strong><small>Currently available</small></div>
+        <div class="vol-summary-card"><span>Needs Follow-Up</span><strong id="volFollowUp">0</strong><small>Requires contact</small></div>
+        <div class="vol-summary-card"><span>Total Hours</span><strong id="volHours">0</strong><small>Tracked service hours</small></div>
+      </section>
+
+      <div class="volunteer-tabs" role="tablist">
+        <button class="active" onclick="showVolunteerTab('directory', this)">Directory</button>
+        <button onclick="showVolunteerTab('profile', this)">Profile & Contact</button>
+        <button onclick="showVolunteerTab('service', this)">Service Interests</button>
+        <button onclick="showVolunteerTab('availability', this)">Availability</button>
+        <button onclick="showVolunteerTab('assignments', this)">Assignments</button>
+        <button onclick="showVolunteerTab('attendance', this)">Hours / Check-In</button>
+        <button onclick="showVolunteerTab('screening', this)">Screening</button>
+        <button onclick="showVolunteerTab('notes', this)">Follow-Up Notes</button>
+        <button onclick="showVolunteerTab('tasks', this)">Task Management</button>
+        <button onclick="showVolunteerTab('settings', this)">Field Settings</button>
+      </div>
+
+      <input type="hidden" id="editIndex">
+
+      <input type="hidden" id="editTaskIndex">
+
+      <section id="vol-tab-directory" class="vol-tab-panel">
+        <div class="card">
+          <div class="card-head"><div><h3>Volunteer Records</h3><p class="muted">Search, edit, or remove volunteers.</p></div><button class="btn primary" onclick="startNewVolunteer()">＋ Add Volunteer</button></div>
+          <div class="volunteer-toolbar"><input id="volunteerSearch" oninput="loadVolunteers()" placeholder="Search volunteers by name, skill, interest, status, or notes..."><select id="volunteerStatusFilter" onchange="loadVolunteers()"><option value="">All Statuses</option><option>New</option><option>Active</option><option>Inactive</option><option>Needs Follow-Up</option><option>Pending Screening</option><option>Approved</option></select></div>
+          <div id="volunteerTable"></div>
+        </div>
+      </section>
+
+      <section id="vol-tab-profile" class="vol-tab-panel hidden">
+        <div class="card"><div class="card-head"><div><h3>Profile & Contact</h3><p class="muted">Basic volunteer identity and emergency contact details.</p></div><button class="btn primary" onclick="saveVolunteer()">Save Volunteer</button></div>
+          <div class="form-grid volunteer-dynamic-form">
+            <div class="field" data-field="name"><label>Full Name</label><input id="vName" placeholder="Full name"></div>
+            <div class="field" data-field="email"><label>Email</label><input id="vEmail" placeholder="Email"></div>
+            <div class="field" data-field="phone"><label>Phone</label><input id="vPhone" placeholder="Phone"></div>
+            <div class="field" data-field="address"><label>Address</label><input id="vAddress" placeholder="Address"></div>
+            <div class="field" data-field="emergency"><label>Emergency Contact</label><input id="vEmergency" placeholder="Name and phone"></div>
+            <div class="field" data-field="preferredContact"><label>Preferred Contact Method</label><select id="vPreferredContact"><option></option><option>Text</option><option>Phone Call</option><option>Email</option><option>Any</option></select></div>
+            <div class="field" data-field="status"><label>Status</label><select id="vStatus"><option>New</option><option>Active</option><option>Inactive</option><option>Needs Follow-Up</option><option>Pending Screening</option><option>Approved</option></select></div>
+            <div class="field" data-field="rating"><label>Rating / Reliability</label><select id="vRating"><option value="">Rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vol-tab-service" class="vol-tab-panel hidden">
+        <div class="card"><div class="card-head"><div><h3>Service Interests</h3><p class="muted">Choose what the volunteer wants to help with.</p></div><button class="btn primary" onclick="saveVolunteer()">Save Volunteer</button></div>
+          <div class="form-grid volunteer-dynamic-form">
+            <div class="field" data-field="serviceAreas"><label>Preferred Service Areas</label><textarea id="vServiceAreas" placeholder="Events, transportation, sorting, outreach, admin, childcare, food support, etc."></textarea></div>
+            <div class="field" data-field="skills"><label>Skills</label><textarea id="vSkills" placeholder="Skills, certifications, experience, languages, etc."></textarea></div>
+            <div class="field" data-field="interests"><label>Volunteer Interests</label><textarea id="vInterests" placeholder="What does this volunteer enjoy doing or want to learn?"></textarea></div>
+            <div class="field" data-field="limitations"><label>Limitations / Restrictions</label><textarea id="vLimitations" placeholder="Lifting limits, scheduling limits, transportation needs, etc."></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vol-tab-availability" class="vol-tab-panel hidden">
+        <div class="card"><div class="card-head"><div><h3>Availability</h3><p class="muted">Track when the volunteer can serve.</p></div><button class="btn primary" onclick="saveVolunteer()">Save Volunteer</button></div>
+          <div class="form-grid volunteer-dynamic-form">
+            <div class="field" data-field="availability"><label>General Availability</label><input id="vAvailability" placeholder="Weekdays, evenings, Saturdays, as needed"></div>
+            <div class="field" data-field="days"><label>Available Days</label><input id="vDays" placeholder="Mon, Tue, Wed, Thu, Fri, Sat, Sun"></div>
+            <div class="field" data-field="timeWindows"><label>Time Windows</label><input id="vTimeWindows" placeholder="9 AM–12 PM, evenings, etc."></div>
+            <div class="field" data-field="frequency"><label>Frequency</label><select id="vFrequency"><option></option><option>One-time</option><option>Weekly</option><option>Twice a month</option><option>Monthly</option><option>As needed</option></select></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vol-tab-assignments" class="vol-tab-panel hidden">
+        <div class="card"><div class="card-head"><div><h3>Assignments</h3><p class="muted">Match the volunteer to opportunities, events, or organization needs.</p></div><button class="btn primary" onclick="saveVolunteer()">Save Volunteer</button></div>
+          <div class="form-grid volunteer-dynamic-form">
+            <div class="field" data-field="assignment"><label>Current Assignment</label><input id="vAssignment" placeholder="Current assignment"></div>
+            <div class="field" data-field="preferredOrg"><label>Preferred Organization / Program</label><input id="vPreferredOrg" placeholder="Organization, program, or team"></div>
+            <div class="field" data-field="eventRole"><label>Event Role</label><input id="vEventRole" placeholder="Greeter, setup, intake, sorting, delivery, etc."></div>
+            <div class="field" data-field="assignedBy"><label>Assigned By</label><input id="vAssignedBy" placeholder="Coordinator name"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vol-tab-attendance" class="vol-tab-panel hidden">
+        <div class="card"><div class="card-head"><div><h3>Hours / Check-In</h3><p class="muted">Track service hours and attendance accountability.</p></div><button class="btn primary" onclick="saveVolunteer()">Save Volunteer</button></div>
+          <div class="form-grid volunteer-dynamic-form">
+            <div class="field" data-field="hours"><label>Total Hours</label><input id="vHours" type="number" placeholder="Hours"></div>
+            <div class="field" data-field="lastServed"><label>Last Served Date</label><input id="vLastServed" type="date"></div>
+            <div class="field" data-field="attendanceScore"><label>Attendance Score</label><input id="vAttendanceScore" placeholder="Example: 96%"></div>
+            <div class="field" data-field="checkInNotes"><label>Check-In / Check-Out Notes</label><textarea id="vCheckInNotes" placeholder="Late arrival, left early, stayed for cleanup, etc."></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vol-tab-screening" class="vol-tab-panel hidden">
+        <div class="card"><div class="card-head"><div><h3>Screening</h3><p class="muted">Optional fields for organizations that need onboarding requirements.</p></div><button class="btn primary" onclick="saveVolunteer()">Save Volunteer</button></div>
+          <div class="form-grid volunteer-dynamic-form">
+            <div class="field" data-field="orientation"><label>Orientation Completed</label><select id="vOrientation"><option></option><option>Yes</option><option>No</option><option>Scheduled</option></select></div>
+            <div class="field" data-field="background"><label>Background Check</label><select id="vBackground"><option></option><option>Not Required</option><option>Pending</option><option>Approved</option><option>Needs Review</option></select></div>
+            <div class="field" data-field="training"><label>Training / Certification</label><input id="vTraining" placeholder="Food handling, safety, confidentiality, etc."></div>
+            <div class="field" data-field="leadReady"><label>Lead Ready</label><select id="vLeadReady"><option></option><option>Yes</option><option>No</option><option>Maybe</option></select></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vol-tab-notes" class="vol-tab-panel hidden">
+        <div class="card"><div class="card-head"><div><h3>Follow-Up Notes</h3><p class="muted">Private coordinator notes and next steps.</p></div><button class="btn primary" onclick="saveVolunteer()">Save Volunteer</button></div>
+          <div class="form-grid volunteer-dynamic-form">
+            <div class="field full" data-field="notes"><label>Private Notes</label><textarea id="vNotes" placeholder="Private notes"></textarea></div>
+            <div class="field" data-field="followUpDate"><label>Follow-Up Date</label><input id="vFollowUpDate" type="date"></div>
+            <div class="field" data-field="followUpOwner"><label>Follow-Up Owner</label><input id="vFollowUpOwner" placeholder="Coordinator responsible"></div>
+            <div class="field" data-field="custom"><label>Custom Organization Field</label><input id="vCustom" placeholder="Anything this organization wants to track"></div>
+          </div>
+          <button class="btn ghost" onclick="clearVolunteerForm()">Clear Current Form</button>
+        </div>
+      </section>
+
+      <section id="vol-tab-tasks" class="vol-tab-panel hidden">
+        <div class="card">
+          <div class="card-head"><div><h3>Task Management</h3><p class="muted">Organize tasks, assign volunteers, and track completion.</p></div><button class="btn primary" onclick="startNewTask()">＋ Add Task</button></div>
+          <div id="taskFolders"></div>
+          <div id="taskList"></div>
+        </div>
+        <div class="card" id="taskFormCard" style="display:none;">
+          <div class="card-head"><div><h3 id="taskFormTitle">Add Task</h3></div><button class="btn primary" onclick="saveTask()">Save Task</button></div>
+          <div class="form-grid">
+            <div><label>Task Name</label><input id="taskName"></div>
+            <div><label>Folder</label><input id="taskFolder" placeholder="e.g., Event Prep, Admin, Outreach"></div>
+            <div><label>Description</label><textarea id="taskDescription"></textarea></div>
+            <div><label>Due Date</label><input id="taskDueDate" type="date"></div>
+            <div><label>Status</label><select id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+            <div><label>Assigned Volunteers</label><select id="taskAssigned" multiple><option value="">Select volunteers...</option></select></div>
+            <div class="full"><label>Sub-Tasks</label><textarea id="taskSubTasks" placeholder="One sub-task per line, e.g., Gather supplies\nSet up tables\nCoordinate volunteers"></textarea></div>
+          </div>
+          <button class="btn ghost" onclick="cancelTaskForm()">Cancel</button>
+        </div>
+      </section>
+
+      <section id="vol-tab-settings" class="vol-tab-panel hidden">
+        <div class="card"><div class="card-head"><div><h3>Field Settings</h3><p class="muted">Turn fields on/off so each organization only collects the data it actually needs.</p></div><button class="btn primary" onclick="saveVolunteerFieldSettings()">Save Field Settings</button></div><div id="fieldSettings"></div></div>
+      </section>
+    </section>
+  </main>
+</div>
+<script src="js/portal-registry.js"></script><script src="js/auth.js"></script>
+<script src="js/volunteers.js"></script>
+<script src="js/guest-alerts.js"></script><script src="js/workspace-upgrade.js"></script></body>
+</html>
